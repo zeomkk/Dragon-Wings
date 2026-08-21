@@ -1,0 +1,29 @@
+name: VideoApp
+options:
+  bundleIdPrefix: com.zeomkk
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: 17.0
+    SWIFT_VERSION: 6.0
+targets:
+  VideoApp:
+    type: application
+    platform: iOS
+    sources:
+      - VideoApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zeomkk.VideoApp
+        TARGETED_DEVICE_FAMILY: 1
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: VideoApp/Info.plist
+      properties:
+        CFBundleDisplayName: VideoApp
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Default Configuration
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate

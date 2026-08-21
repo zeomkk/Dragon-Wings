@@ -1,0 +1,30 @@
+name: Build iOS App
+
+on:
+  push:
+    branches: ["build/ios-video-app"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for iPhone Simulator
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project VideoApp.xcodeproj \
+            -scheme VideoApp \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
